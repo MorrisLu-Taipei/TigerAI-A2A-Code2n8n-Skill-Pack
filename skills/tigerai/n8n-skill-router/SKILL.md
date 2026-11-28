@@ -7,6 +7,9 @@ description: 為 n8n workflow 除錯（打不通）、新建、修改、審查�
 
 繁體中文 | [English](SKILL.en.md)
 
+- 涉及 n8n 新功能、升級或版本相容性時，讀取[版本功能指引](references/n8n-version-capabilities.md)，並從[官方發行索引](references/n8n-release-index.md)查目標版本。採用功能前核對實例版本、版本通道、授權方案與可用性。
+- 盤點或參考官方 workflow 範本時，讀取[官方範本學習紀錄](references/n8n-template-learning.md)，沿用增量比對與單線限速，並依目標實例的節點和版本重建流程。
+
 呼叫 n8n 工具前，先確認使用者授權的動作與目標環境。執行環境的權限與範圍限制一律優先。
 
 1. 讀[流程索引](references/pipeline.json)，選擇 `diagnose`（除錯）、`build`（新建）、`modify`（修改）、`convert`（程式轉換）、`review`（審查）或 `publish`（發布）。「打不通」先走唯讀除錯；新建、修改和轉換預設只產出草稿，不會自動進入發布。
