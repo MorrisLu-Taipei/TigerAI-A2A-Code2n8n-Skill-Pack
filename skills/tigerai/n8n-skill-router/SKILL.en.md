@@ -5,9 +5,6 @@ description: Route n8n workflow troubleshooting (not working, 打不通), drafti
 
 # n8n Skill Router
 
-- For upstream features, upgrades, or version compatibility, read the [version capabilities](references/n8n-version-capabilities.md) and find the target release in the [upstream release index](references/n8n-release-index.md). Check the instance version, channel, edition, and feature availability before choosing an implementation.
-- For official workflow template research, read the [template learning record](references/n8n-template-learning.md). Follow its sequential incremental collection method and rebuild patterns using the target instance's available nodes and versions.
-
 [繁體中文](SKILL.md) | English
 
 Before using any n8n tool, determine the user-authorized action and the target environment. Runtime permission and scope restrictions always take precedence.
