@@ -2,6 +2,8 @@
 
 報導期間：11 月 23–29 日（臺北時間）
 
+![n8n 技術週報圖卡：本週修補版本和升級評估流程](n8n-weekly-card.png)
+
 ## Security Patch
 
 **使用 2.49 穩定版的團隊，優先核對目前版本。** 本週四則官方公告中，2.49 線的最低修補版本分別是 expression sandbox **2.49.2**、Chroma Vector Store **2.49.0**、WebSocket 資源耗盡和執行資料遮蔽 **2.49.7**。在這條版本線，**2.49.8** 可作為本週的升級評估目標。 [Expression sandbox](https://github.com/n8n-io/n8n/security/advisories/GHSA-w6f8-8qh4-h3j4) · [Chroma](https://github.com/n8n-io/n8n/security/advisories/GHSA-g45f-rmpv-24vc) · [WebSocket](https://github.com/n8n-io/n8n/security/advisories/GHSA-p3cc-p7wp-f2x7) · [資料遮蔽](https://github.com/n8n-io/n8n/security/advisories/GHSA-rqx8-m8xf-23ff) · [2.49.8](https://github.com/n8n-io/n8n/releases/tag/n8n%402.49.8)
