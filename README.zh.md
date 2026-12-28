@@ -134,6 +134,7 @@ Code2n8n **不是逐行把 Python 或 JavaScript 翻成節點**。它做的是�
 - **`spec/sticky-note-three-layer.md`** — 三層結構規範，強制 AI 產出可 review 的 workflow
 - **`research/patterns.md`** — AI 從 n8n.io 13,947 個官方公開範本的統計歸納出 14 個骨架，加上反模式與決策流程（§2、§3、§5；本機消化，repo 不含範本檔）
 - **n8n.io 官方範本（即時查詢）** — 找範例時 AI 會先問你要不要去 n8n.io 查詢；你同意才查，只參考做法並註明範本編號，不複製、不匯入
+- **n8n 技術週報（非官方整理）** — 每週整理 n8n 官方發行、安全公告與範本的研讀結果，給自架團隊做升級前參考，僅靜態研讀；索引見 [`docs/weekly/README.md`](docs/weekly/README.md)。
 
 ### 本 Pack 與 n8n 官方 Skill 的關係
 
