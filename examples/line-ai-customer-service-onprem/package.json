@@ -28,7 +28,7 @@
     "pg": "^8.20.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^6.21.0",
+    "react-router-dom": "^7.18.8",
     "redis": "^5.11.0",
     "tsx": "^4.21.0"
   },

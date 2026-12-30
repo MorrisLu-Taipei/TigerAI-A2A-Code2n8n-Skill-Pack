@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>n8n 技術週報｜2026-12-13</title>
+<style>
+:root{--blue:#1F3A5F;--teal:#1F9E8F;--orange:#E8833A;--ink:#1B2430;--muted:#5B6673;--line:#E1E6EC;--soft:#F5F7F9}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Microsoft JhengHei",system-ui,sans-serif;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+header{border-bottom:4px solid var(--blue);padding-bottom:12px}
+h1{color:var(--blue);margin:0 0 4px;font-size:28px;line-height:1.35}
+h2{color:var(--blue);font-size:21px;margin:36px 0 14px;padding-left:10px;border-left:5px solid var(--teal);line-height:1.35}
+a{color:#146F65;overflow-wrap:anywhere}
+.meta{margin:0;color:var(--muted)}
+.back{font-size:14px}
+.sample{margin:16px 0 0;padding:10px 14px;border:2px solid var(--orange);border-radius:8px;background:#FFF5EC;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px}
+.kpi{border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:8px;padding:12px 14px;background:var(--soft)}
+.kpi.warn{border-top-color:var(--orange)}
+.kpi span{display:block;font-size:14px;color:var(--muted)}
+.kpi strong{display:block;font-size:30px;color:var(--blue);line-height:1.35;word-break:keep-all;overflow-wrap:normal}
+.kpi small{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.card-main img{display:block;width:100%;max-width:540px;height:auto;border:1px solid var(--line);border-radius:6px}
+.thumbs{display:flex;gap:20px;align-items:flex-start;overflow-x:auto;padding-bottom:8px}
+.thumbs figure{margin:0;flex:0 0 auto}
+.thumbs img{display:block;max-width:none;height:auto;box-sizing:content-box;border:1px solid var(--line)}
+.thumbs .w390{width:390px}.thumbs .w430{width:430px}
+.thumbs figcaption{font-size:13px;color:var(--muted)}
+h3.sub{font-size:16px;color:var(--blue);margin:22px 0 8px}
+header + article{margin-top:20px}
+article{max-width:820px;border:1px solid var(--line);border-radius:10px;padding:4px 22px 14px}
+article h3{color:var(--blue);font-size:22px}
+article h4{color:var(--blue);font-size:18px;border-bottom:1px solid var(--line);padding-bottom:4px}
+article h5,article h6{color:var(--blue);font-size:16px}
+.md-img{display:block;width:100%;max-width:540px;height:auto;margin:0 auto;border:1px solid var(--line)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.chart{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.chart figcaption{font-weight:700;color:var(--blue);margin-bottom:8px}
+.note{margin:-4px 0 8px;font-size:13px;color:var(--muted);line-height:1.5}
+.chart svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;font-family:"Microsoft JhengHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.chart svg.compact{max-width:480px}
+.chart .mark:hover path,.chart .mark:hover rect:not([fill="transparent"]){opacity:.78}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;padding:0;margin:6px 0;font-size:13px}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.stat{margin:12px 0 4px;padding:10px 14px;background:var(--soft);border-radius:8px;border-left:4px solid var(--blue)}
+.stat span{display:block}
+.stat-label,.stat-sub{font-size:13px;color:var(--muted)}
+.stat-value{font-size:28px;font-weight:700;color:var(--blue);line-height:1.35}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--blue);color:#fff;text-align:left;font-weight:700}
+th,td{padding:8px 10px;border:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:var(--soft)}
+table.progress{min-width:720px}
+table.progress td:first-child{width:18%;font-weight:700}
+table.advisories{min-width:640px}
+table.advisories td:first-child{width:24%}
+td code,.progress-notes code{white-space:nowrap}
+article code{white-space:normal;overflow-wrap:anywhere}
+.article-table{overflow-wrap:anywhere}
+.progress-notes{max-width:820px}
+code{font-family:Consolas,monospace;background:#EEF1F4;border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.badge{display:inline-block;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid transparent}
+.badge.stable{background:#E3F4F2;border-color:var(--teal);color:#0F5B52}
+.badge.pre{background:#FFF0E3;border-color:var(--orange);color:#8A4310}
+.sev-critical{background:#8F1D1D;color:#fff}
+.sev-high{background:#B94A0A;color:#fff}
+.sev-medium{background:#FFE4A8;color:#5C4100}
+.sev-low{background:#DCE8F5;color:var(--blue)}
+.sev-unknown{background:#ECEFF2;color:#3F4955}
+.empty{color:var(--muted);background:var(--soft);border:1px dashed #C6CDD5;border-radius:8px;padding:14px;text-align:center}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--muted)}
+footer li{overflow-wrap:anywhere}
+@media (max-width:860px){.charts{grid-template-columns:minmax(0,1fr)}h1{font-size:23px}article{padding:2px 14px 10px}}
+@media print{
+  @page{margin:12mm}
+  main{max-width:none;padding:0}
+  .back,details,.thumbs-block{display:none}
+  .charts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .chart,.kpi,tr,.card-main{break-inside:avoid}
+  h2,h3,h4{break-after:avoid}
+  .table-wrap{overflow:visible}
+  table.progress,table.advisories{min-width:0}
+  td code{white-space:normal}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>n8n 技術週報｜2026-12-13</h1>
+<p class="meta">報導期間：2026-12-07～2026-12-13（臺北時間）</p>
+<p class="meta"><strong>定稿</strong></p>
+<p class="meta">資料產生時間：2026-12-20 11:42（臺北時間）</p>
+</header>
+
+<p class="sample"><strong>更正（12/28）：</strong>本期稿中「MongoDB 驅動 7.9.1 自 1.123.107 起」的說法有誤。1.x 確定含新驅動的起點是 <strong>1.123.108</strong>；1.123.107 沒有 tag，是否含該驅動無法確認。請以 1.123.108 為準。</p>
+
+<article>
+<h3>n8n 技術週報｜2026-12-13</h3>
+<p>報導期間為 2026/12/07～12/13（臺北時間）。發行與公告已補查至 12/13 24:00。範本以 12/13 11:15 原搜尋為底，並以 12/20 11:15 啟動的搜尋補列期間內建立的範本。</p>
+<h4>優先處理｜12/10 的八則安全公告</h4>
+<p><strong>新增 8 則，更新 0 則。</strong> 先處理兩則高嚴重度公告：資料處理的原型污染可能造成遠端程式碼執行（CVSS 4.0 <strong>8.7</strong>），編輯器的憑證欄位存在儲存型跨站腳本風險（<strong>8.6</strong>）。自行架設的團隊應先確認安裝方式和目前版本線，再用對應固定版測試升級。以下為本期修補門檻。 <a href="https://github.com/n8n-io/n8n/security/advisories" target="_blank" rel="noopener noreferrer">官方安全公告</a></p>
+<div class="table-wrap"><table class="article-table"><thead><tr><th>現用版本線</th><th>同線修補門檻與涵蓋範圍</th><th>升級評估目標</th></tr></thead>
+<tbody>
+<tr><td>1.x（npm／Docker）</td><td>1.123.106 涵蓋 wmc2、fjj8，並涵蓋先前已於 1.123.83 修補的 2hp6。其餘五則未列 1.x 修補版。</td><td><a href="https://github.com/n8n-io/n8n/releases/tag/n8n%401.123.106" target="_blank" rel="noopener noreferrer">1.123.106 穩定版</a>，僅涵蓋八則中的三則</td></tr>
+<tr><td>2.49.x</td><td>3gj2 有同線門檻 2.49.7。另有五則無同線修補版。</td><td>跨到 <a href="https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.9" target="_blank" rel="noopener noreferrer">2.50.9 穩定版</a></td></tr>
+<tr><td>2.50.x</td><td>2.50.9 補齊五則。3gj2 已於 2.50.2 修補，2hp6 和 hgrm 的門檻也較早。</td><td><a href="https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.9" target="_blank" rel="noopener noreferrer">2.50.9 穩定版</a></td></tr>
+<tr><td>3.4.x（Docker）</td><td>3gj2 有同線門檻 3.4.1。另有五則無同線修補版。</td><td>跨到 <a href="https://github.com/n8n-io/n8n/releases/tag/n8n%403.5.6" target="_blank" rel="noopener noreferrer">3.5.6 穩定版</a></td></tr>
+<tr><td>3.5.x（Docker）</td><td>3.5.6 補齊五則。</td><td><a href="https://github.com/n8n-io/n8n/releases/tag/n8n%403.5.6" target="_blank" rel="noopener noreferrer">3.5.6 穩定版</a></td></tr>
+<tr><td>3.6.x（Docker 預發）</td><td>3.6.0 低於修補門檻。</td><td><a href="https://github.com/n8n-io/n8n/releases/tag/n8n%403.6.1" target="_blank" rel="noopener noreferrer">3.6.1 預發版</a>，供測試</td></tr>
+</tbody></table></div>
+<p>表中的五則為 wmc2、crff、fjj8、3jgj、892g。其他三則依版本線各自判讀。2hp6 的 2.x 分支門檻為 2.41.4 和 2.42.1，2.42.0 仍在公告範圍內。hgrm 的修補版為 2.38.0。1.x 其餘五則依公告範圍字面仍落在區間內，官方未確認相關功能是否存在於 1.x。2.49 與 3.4 的跨線建議同樣取自公告範圍與已列修補版，各實例仍須核對功能及部署條件。</p>
+<p>截至 12/13 24:00，本批八則的 CVE 欄均為空。crff、3jgj、hgrm 於臺北時間 12/17 指派 CVE-2026-154447、CVE-2026-154448、CVE-2026-154449，列入 12/20 期。嚴重度與分數採 GitHub CVSS 4.0 欄位。</p>
+<ul><li><strong>高 8.7</strong>　資料處理原型污染。 <a href="https://github.com/n8n-io/n8n/security/advisories/GHSA-wmc2-39vm-5q69" target="_blank" rel="noopener noreferrer">GHSA-wmc2-39vm-5q69</a></li><li><strong>高 8.6</strong>　編輯器憑證欄位儲存型跨站腳本。 <a href="https://github.com/n8n-io/n8n/security/advisories/GHSA-crff-57pm-j5ph" target="_blank" rel="noopener noreferrer">GHSA-crff-57pm-j5ph</a></li><li><strong>中 6.3</strong>　OAuth 憑證回呼的加密處理風險。 <a href="https://github.com/n8n-io/n8n/security/advisories/GHSA-3jgj-pgcx-f7g2" target="_blank" rel="noopener noreferrer">GHSA-3jgj-pgcx-f7g2</a></li><li><strong>中 6.3</strong>　Chat Trigger 測試模式的驗證問題。 <a href="https://github.com/n8n-io/n8n/security/advisories/GHSA-hgrm-32rp-xj83" target="_blank" rel="noopener noreferrer">GHSA-hgrm-32rp-xj83</a></li><li><strong>中 5.9</strong>　Source Control 拉取時的檔案寫入範圍問題。 <a href="https://github.com/n8n-io/n8n/security/advisories/GHSA-2hp6-wg77-qcr7" target="_blank" rel="noopener noreferrer">GHSA-2hp6-wg77-qcr7</a></li><li><strong>中 5.3</strong>　節點圖示端點的檔案存取問題。 <a href="https://github.com/n8n-io/n8n/security/advisories/GHSA-fjj8-gr6h-jqvj" target="_blank" rel="noopener noreferrer">GHSA-fjj8-gr6h-jqvj</a></li><li><strong>中 5.3</strong>　Assistant 瀏覽器工具的腳本執行風險。 <a href="https://github.com/n8n-io/n8n/security/advisories/GHSA-892g-7hjg-m9qv" target="_blank" rel="noopener noreferrer">GHSA-892g-7hjg-m9qv</a></li><li><strong>中 5.3</strong>　Assistant 瀏覽器等待功能的腳本執行風險。 <a href="https://github.com/n8n-io/n8n/security/advisories/GHSA-3gj2-h35g-8228" target="_blank" rel="noopener noreferrer">GHSA-3gj2-h35g-8228</a></li></ul>
+<p><strong>安裝方式與映像（12/13 11:17 觀測）。</strong> npm 的 <code>stable</code> 為 2.49.9，<code>latest</code>／<code>release-v2</code> 為 2.50.9。npm 未發行 3.x，自架 3.x 採 Docker。Docker 的 <code>stable</code>／<code>latest</code> 為 3.5.6，<code>beta</code>／<code>next</code> 為 3.6.1。Docker 的 <code>-pc</code>（如 <code>2.50.9-pc</code>、<code>3.5.6-pc</code>、<code>3.6.1-pc</code>）及 <code>-debian</code> 是依同版號推導，公告只列一般版本。期末沒有當時的別名快照。部署請以固定版號和映像 digest 核對部署。 <a href="https://www.npmjs.com/package/n8n" target="_blank" rel="noopener noreferrer">npm 套件</a> · <a href="https://hub.docker.com/r/n8nio/n8n/tags" target="_blank" rel="noopener noreferrer">Docker 標籤</a></p>
+<h4>版本與相容性</h4>
+<p>本期共盤點 <strong>15 個固定版</strong>。12/13 11:17 原稿已靜態研讀當時有 GitHub Release 與 tag 的 <strong>11 個版本</strong>（<strong>9 個穩定版、2 個預發版</strong>），另有 4 個版本在發布通路可見，原稿依比較紀錄研讀。期末窗口內新增 GitHub 固定發行版 <strong>0</strong> 個。 <a href="https://github.com/n8n-io/n8n/releases" target="_blank" rel="noopener noreferrer">官方發行紀錄</a></p>
+<ul><li><strong>穩定版 2.50.8、3.4.5、3.5.4</strong>，啟用延遲取得隔離區、原生 expression 評估及 V8 編譯快取，也加入遷移報告 CSV 匯出。跨入 3.5 前可一併檢查 3.5.0 寫明的舊節點淘汰與 Chat Hub 預設值。 <a href="https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.8" target="_blank" rel="noopener noreferrer">2.50.8</a> · <a href="https://github.com/n8n-io/n8n/releases/tag/n8n%403.5.4" target="_blank" rel="noopener noreferrer">3.5.4</a> · <a href="https://github.com/n8n-io/n8n/releases/tag/n8n%403.5.0" target="_blank" rel="noopener noreferrer">3.5.0</a></li><li><strong>穩定版 2.50.9、3.5.6</strong> 是這期各自版本線的修補門檻。2.50.9 新增 OpenTelemetry 取樣器設定，也修正工作階段設定失敗時的 Postgres 連線釋放。3.5.6 發行頁僅列比較連結，修補覆蓋以公告為準。 <a href="https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.9" target="_blank" rel="noopener noreferrer">2.50.9</a> · <a href="https://github.com/n8n-io/n8n/releases/tag/n8n%403.5.6" target="_blank" rel="noopener noreferrer">3.5.6</a></li><li><strong>預發版 3.6.0、3.6.1</strong>。3.6.0 的發行正文有 235 條，含 169 條修正及 66 條新功能，涵蓋 Promote 相依確認、MFA 異動時撤銷其他工作階段等改動。由環境變數管理政策且已啟用強制資料遮蔽的實例，應在升級測試中明確設定 <code>N8N_DATA_REDACTION_ENFORCEMENT_SCOPE</code>，省略時可能回到 <code>none</code>（依原稿閱讀的 PR #45932 說明，未獨立核對）。3.6.1 是本次預發線的修補目標。 <a href="https://github.com/n8n-io/n8n/releases/tag/n8n%403.6.0" target="_blank" rel="noopener noreferrer">3.6.0</a> · <a href="https://github.com/n8n-io/n8n/releases/tag/n8n%403.6.1" target="_blank" rel="noopener noreferrer">3.6.1</a></li><li><strong>四個原無 GitHub Release 的固定版。</strong> 3.6.2（預發）、3.5.7、2.50.10 分別於 12/14 14:36、14:57、15:19 補上 GitHub Release 與 tag，2.50.10 於 15:21 也出現在 npm（臺北時間）。三版的 GitHub 發行記入 12/20 期。截至 12/20，1.123.107 仍只有 npm 與 Docker 發布，沒有 GitHub tag。〔更正：原稿寫該版將 MongoDB 驅動升級至 7.9.1（#47305），不正確。1.x 確定含新驅動的起點是 1.123.108，1.123.107 是否含該驅動無法確認。〕MongoDB Server 4.2（含）及更早版本不受支援，升級 n8n 前請先將 MongoDB Server 升到 4.4 或更新版本。 <a href="https://github.com/n8n-io/n8n/blob/n8n%401.123.108/packages/cli/BREAKING-CHANGES.md" target="_blank" rel="noopener noreferrer">不相容變更紀錄</a></li></ul>
+<h4>範本研讀｜170 筆期內建立</h4>
+<p><strong>原稿時點（12/13）。</strong> 原增量清單 201 筆，含 121 筆期內建立及 80 筆舊範本補抓。120 筆跨期交接 ID 歸入期內建立，29 筆首次公開時間待查候選全數取得並歸入舊範本。完整 JSON、有結構、靜態已讀皆為 201 筆，缺件及實測均為 0。當時累計 14,655 個唯一 ID、14,654 份完整 JSON，官方搜尋回報 14,283 筆。 <a href="https://n8n.io/workflows/" target="_blank" rel="noopener noreferrer">官方範本庫</a></p>
+<p><strong>期末補查後。</strong> 12/20 搜尋找回 49 筆於報導期間建立、原清單未收錄的範本。<strong>121＋49＝170 筆期內建立</strong>，均有完整 JSON、具節點結構、已靜態研讀，缺件及實測均為 0。49 筆中有 42 筆在原搜尋啟動前建立，7 筆在當時或之後建立。建立日以臺北時間的 createdAt 分類，首次公開時間仍待查。</p>
+<p>12/20 補查當下，跨期累計 14,819 個唯一 ID、14,818 份完整 JSON，歷史缺件為 #23427。官方搜尋回報 14,425 筆，為該次搜尋的參考值。</p>
+<div class="table-wrap"><table class="article-table"><thead><tr><th>期內建立範本的靜態統計</th><th>原清單期內（121 筆）</th><th>補查（49 筆）</th><th>期末合計（170 筆）</th></tr></thead>
+<tbody>
+<tr><td>完整 JSON、有節點結構</td><td>121／121</td><td>49／49</td><td>170／170</td></tr>
+<tr><td>嚴格錯誤處理</td><td>62／121</td><td>33／49</td><td>95／170</td></tr>
+<tr><td>僅一般續行</td><td>29／121</td><td>7／49</td><td>36／170</td></tr>
+<tr><td>無上述錯誤設定</td><td>30／121</td><td>9／49</td><td>39／170</td></tr>
+<tr><td>有 LangChain AI 節點</td><td>62／121</td><td>28／49</td><td>90／170</td></tr>
+<tr><td>啟用節點設定自動重試</td><td>51／121</td><td>26／49</td><td>77／170</td></tr>
+<tr><td>啟用節點設定傳送並等候</td><td>19／121</td><td>6／49</td><td>25／170</td></tr>
+</tbody></table></div>
+<p>三種錯誤處理分類互斥。嚴格口徑包含錯誤工作流、Error Trigger 或錯誤輸出分支。自動重試與傳送並等候只計啟用的節點設定。</p>
+<h5>六個可重用設計</h5>
+<ol><li><strong>先認領事件，再執行副作用。</strong> 把驗簽、重放時間窗、資料庫原子認領與後續處理分開。重複事件可直接回覆，失敗事件可進死信佇列（DLQ），由排程依退避規則重試，耗盡後轉終態並告警。 <a href="https://n8n.io/workflows/24604" target="_blank" rel="noopener noreferrer">#24604</a></li><li><strong>亂序 webhook 依版本分流。</strong> 比對來件與已存版本，分開處理重複、過期和可更新的事件。CRM 寫入後才保存已套用版本，並回報保存失敗。原流程入口未見簽章驗證，實作時也應驗證同一筆資料併發更新的競態。 <a href="https://n8n.io/workflows/24739" target="_blank" rel="noopener noreferrer">#24739</a></li><li><strong>改價先預覽，核准後逐筆寫入。</strong> 先整理調整提案，再將核准結果分流至更新或僅記錄，逐筆收集寫入結果。正式套用前可重讀現價，讓價格已變動的提案重新審批。 <a href="https://n8n.io/workflows/24751" target="_blank" rel="noopener noreferrer">#24751</a></li><li><strong>把費用上限傳給服務端。</strong> 批次入口先清理及去重網域，將每次執行的費用上限帶入擷取服務請求，並保留未找到聯絡方式的網域，讓輸入、輸出及費用可對帳。 <a href="https://n8n.io/workflows/24767" target="_blank" rel="noopener noreferrer">#24767</a></li><li><strong>長任務用計數器收斂。</strong> 將狀態輪詢與重試計數放在同一迴圈，完成、失敗和逾時各自有出口。這個範本也限制渲染次數與修改輪次。 <a href="https://n8n.io/workflows/24721" target="_blank" rel="noopener noreferrer">#24721</a></li><li><strong>批次回寫用穩定的關聯鍵。</strong> 以 <code>custom_id</code> 對回原試算表列，避免按回應順序誤寫。原流程的未完成分支會回到等待，未見輪詢上限或獨立錯誤出口。移植時應涵蓋逾時、失敗終態與續跑。 <a href="https://n8n.io/workflows/24788" target="_blank" rel="noopener noreferrer">#24788</a></li></ol>
+<p>採用前可先查三個缺口：外部 webhook 的簽章驗證、輪詢的停止條件、外部讀寫失敗的告警與補償。部分範本看得到正常流程，但未配置獨立錯誤分支。 <a href="https://n8n.io/workflows/24739" target="_blank" rel="noopener noreferrer">#24739</a> · <a href="https://n8n.io/workflows/24788" target="_blank" rel="noopener noreferrer">#24788</a></p>
+<h4>Skill Set 更新</h4>
+<p>本期更新兩處：安全治理 Skill 的升級審查段落，依 12/10 公告整理各版本線門檻、映像後綴推導及固定版號和 digest 的查核方式。資料遮蔽段落補充 2.50.7 引入的設定延續至 2.50.9，這項延續依版本順序推導，仍需在測試環境確認。Cookbook 06 與安全治理 Skill 另補入外部入口與非同步流程的六項設計缺口（簽章驗證、輪詢上限、先認領再處理、亂序版本、費用上限與預覽核准、試算表併發），依據為本期範本的靜態研讀，目標實例未實測。 <a href="https://github.com/n8n-io/n8n/security/advisories" target="_blank" rel="noopener noreferrer">官方安全公告</a> · <a href="https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.7" target="_blank" rel="noopener noreferrer">2.50.7</a></p>
+<h4>期末補查</h4>
+<p>12/13 11:17 至 24:00 的補查窗口內，新增 GitHub 固定發行版、公告新增與公告更新均為 0。公告更新只計更新時間落在報導期間（至 12/13 24:00 臺北）內者；12/20 補查另見 4 則既有公告的更新時間在期後（12/17 臺北，補上 CVE 編號），已列入 12/20 期的「更新 4 則」，不計入本期。發行通路別名採 12/13 11:17 的觀測值，期末指向缺當時快照。範本以 12/20 搜尋補列 49 筆期內建立紀錄。全期為靜態核對，目標 n8n 實例實測 0。</p>
+</article>
+<section aria-label="重點數字" class="kpis">
+<div class="kpi"><span>累計範本（唯一 ID）</span><strong>14,819</strong><small>2026-12-20 11:25（臺北）</small></div>
+<div class="kpi"><span>期內建立範本</span><strong>170</strong><small>有結構 170</small></div>
+<div class="kpi"><span>完整 JSON／缺件</span><strong>170／0</strong></div>
+<div class="kpi"><span>GitHub 固定發行版</span><strong>11</strong></div>
+<div class="kpi warn"><span>安全公告</span><strong>新增 8、<wbr>更新 0</strong><small>截至 12/13 24:00（臺北）</small></div>
+</section>
+<section>
+<h2>圖卡</h2>
+<div class="card-main"><a href="card.png" target="_blank" rel="noopener"><img src="card.png" alt="n8n 技術週報圖卡 2026-12-13" width="1080" height="1350"></a>
+<p><a href="card.png" target="_blank" rel="noopener">開啟原尺寸圖卡（1080 × 1350）</a></p></div>
+
+</section>
+
+<section>
+<h2>圖表</h2>
+<div class="charts">
+<figure class="chart"><figcaption>期內建立的範本（依建立日）</figcaption><p class="note">期末核對的期內建立範本 170 筆，依建立日（臺北時間）統計，建立日期（有資料者）2026-12-07～2026-12-13。亮色（青綠）長條為報導期間（2026-12-07～2026-12-13）內。沒有收錄的日期僅代表本次清單無資料。空間不足的數值標籤省略，完整數值見資料表。</p><svg xmlns="http://www.w3.org/2000/svg" class="compact" viewBox="0 0 380 300" role="img" aria-labelledby="c-daily-t c-daily-d">
+<title id="c-daily-t">期內建立的範本（依建立日）</title>
+<desc id="c-daily-d">12/07：6；12/08：31；12/09：23；12/10：58；12/11：28；12/12：10；12/13：14</desc>
+<line x1="44" y1="238" x2="374" y2="238" stroke="#AEB7C2" stroke-width="1"/>
+<text x="38" y="242" text-anchor="end" font-size="12" fill="#5B6673">0</text>
+<line x1="44" y1="165.33" x2="374" y2="165.33" stroke="#E5E9EE" stroke-width="1"/>
+<text x="38" y="169.33" text-anchor="end" font-size="12" fill="#5B6673">20</text>
+<line x1="44" y1="92.67" x2="374" y2="92.67" stroke="#E5E9EE" stroke-width="1"/>
+<text x="38" y="96.67" text-anchor="end" font-size="12" fill="#5B6673">40</text>
+<line x1="44" y1="20" x2="374" y2="20" stroke="#E5E9EE" stroke-width="1"/>
+<text x="38" y="24" text-anchor="end" font-size="12" fill="#5B6673">60</text>
+<g class="mark"><title>2026-12-07：6</title><rect x="44" y="20" width="47.14" height="218" fill="transparent"/><path d="M49 238V220.2Q49 216.2 53 216.2H82.14Q86.14 216.2 86.14 220.2V238Z" fill="#1F9E8F"/></g>
+<text x="67.57" y="255" text-anchor="middle" font-size="12" fill="#5B6673">12/07</text>
+<g class="mark"><title>2026-12-08：31</title><rect x="91.14" y="20" width="47.14" height="218" fill="transparent"/><path d="M96.14 238V129.37Q96.14 125.37 100.14 125.37H129.29Q133.29 125.37 133.29 129.37V238Z" fill="#1F9E8F"/></g>
+<text x="114.71" y="255" text-anchor="middle" font-size="12" fill="#5B6673">12/08</text>
+<g class="mark"><title>2026-12-09：23</title><rect x="138.29" y="20" width="47.14" height="218" fill="transparent"/><path d="M143.29 238V158.43Q143.29 154.43 147.29 154.43H176.43Q180.43 154.43 180.43 158.43V238Z" fill="#1F9E8F"/></g>
+<text x="161.86" y="255" text-anchor="middle" font-size="12" fill="#5B6673">12/09</text>
+<g class="mark"><title>2026-12-10：58</title><rect x="185.43" y="20" width="47.14" height="218" fill="transparent"/><path d="M190.43 238V31.27Q190.43 27.27 194.43 27.27H223.57Q227.57 27.27 227.57 31.27V238Z" fill="#1F9E8F"/></g>
+<text x="209" y="255" text-anchor="middle" font-size="12" fill="#5B6673">12/10</text>
+<g class="mark"><title>2026-12-11：28</title><rect x="232.57" y="20" width="47.14" height="218" fill="transparent"/><path d="M237.57 238V140.27Q237.57 136.27 241.57 136.27H270.71Q274.71 136.27 274.71 140.27V238Z" fill="#1F9E8F"/></g>
+<text x="256.14" y="255" text-anchor="middle" font-size="12" fill="#5B6673">12/11</text>
+<g class="mark"><title>2026-12-12：10</title><rect x="279.71" y="20" width="47.14" height="218" fill="transparent"/><path d="M284.71 238V205.67Q284.71 201.67 288.71 201.67H317.86Q321.86 201.67 321.86 205.67V238Z" fill="#1F9E8F"/></g>
+<text x="303.29" y="255" text-anchor="middle" font-size="12" fill="#5B6673">12/12</text>
+<g class="mark"><title>2026-12-13：14</title><rect x="326.86" y="20" width="47.14" height="218" fill="transparent"/><path d="M331.86 238V191.13Q331.86 187.13 335.86 187.13H365Q369 187.13 369 191.13V238Z" fill="#1F9E8F"/></g>
+<text x="350.43" y="255" text-anchor="middle" font-size="12" fill="#5B6673">12/13</text>
+<text x="67.57" y="211.2" text-anchor="middle" font-size="12" fill="#1B2430">6</text>
+<text x="114.71" y="120.37" text-anchor="middle" font-size="12" fill="#1B2430">31</text>
+<text x="161.86" y="149.43" text-anchor="middle" font-size="12" fill="#1B2430">23</text>
+<text x="209" y="22.27" text-anchor="middle" font-size="12" fill="#1B2430">58</text>
+<text x="256.14" y="131.27" text-anchor="middle" font-size="12" fill="#1B2430">28</text>
+<text x="303.29" y="196.67" text-anchor="middle" font-size="12" fill="#1B2430">10</text>
+<text x="350.43" y="182.13" text-anchor="middle" font-size="12" fill="#1B2430">14</text>
+<text x="209" y="294" text-anchor="middle" font-size="12" fill="#5B6673">建立日期</text>
+<text x="12" y="129" text-anchor="middle" font-size="12" fill="#5B6673" transform="rotate(-90 12 129)">範本數</text>
+</svg><details><summary>資料表</summary><div class="table-wrap"><table>
+<thead><tr><th>建立日期</th><th>範本數</th></tr></thead>
+<tbody><tr><td>2026-12-07</td><td>6</td></tr><tr><td>2026-12-08</td><td>31</td></tr><tr><td>2026-12-09</td><td>23</td></tr><tr><td>2026-12-10</td><td>58</td></tr><tr><td>2026-12-11</td><td>28</td></tr><tr><td>2026-12-12</td><td>10</td></tr><tr><td>2026-12-13</td><td>14</td></tr></tbody>
+</table></div></details></figure>
+<figure class="chart"><figcaption>常用節點 Top 15</figcaption><p class="note">統計範圍：期內建立且可分析的 170 筆範本；同一範本內相同節點只計一次。</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 458" role="img" aria-labelledby="c-nodes-t c-nodes-d">
+<title id="c-nodes-t">常用節點 Top 15</title>
+<desc id="c-nodes-d">if：148；code：141；set：136；httpRequest：112；scheduleTrigger：94；googleSheets：88；switch：83；gmail：67；slack：57；formTrigger：55；manualTrigger：51；lc.outputParserStructured：50；webhook：46；lc.lmChatOpenAi：44；errorTrigger：41</desc>
+<text x="182" y="13" text-anchor="end" font-size="12" fill="#5B6673">節點</text>
+<line x1="190" y1="22" x2="190" y2="412" stroke="#AEB7C2" stroke-width="1"/>
+<text x="190" y="429" text-anchor="middle" font-size="11" fill="#5B6673">0</text>
+<line x1="281.33" y1="22" x2="281.33" y2="412" stroke="#E5E9EE" stroke-width="1"/>
+<text x="281.33" y="429" text-anchor="middle" font-size="11" fill="#5B6673">50</text>
+<line x1="372.67" y1="22" x2="372.67" y2="412" stroke="#E5E9EE" stroke-width="1"/>
+<text x="372.67" y="429" text-anchor="middle" font-size="11" fill="#5B6673">100</text>
+<line x1="464" y1="22" x2="464" y2="412" stroke="#E5E9EE" stroke-width="1"/>
+<text x="464" y="429" text-anchor="middle" font-size="11" fill="#5B6673">150</text>
+<text x="182" y="39" text-anchor="end" font-size="12" fill="#1B2430"><title>if</title>if</text>
+<g class="mark"><title>if：148</title><rect x="190" y="22" width="274" height="26" fill="transparent"/><path d="M190 26H456.35Q460.35 26 460.35 30V40Q460.35 44 456.35 44H190Z" fill="#1F9E8F"/></g>
+<text x="466.35" y="39" text-anchor="start" font-size="12" fill="#1B2430">148</text>
+<text x="182" y="65" text-anchor="end" font-size="12" fill="#1B2430"><title>code</title>code</text>
+<g class="mark"><title>code：141</title><rect x="190" y="48" width="274" height="26" fill="transparent"/><path d="M190 52H443.56Q447.56 52 447.56 56V66Q447.56 70 443.56 70H190Z" fill="#1F9E8F"/></g>
+<text x="453.56" y="65" text-anchor="start" font-size="12" fill="#1B2430">141</text>
+<text x="182" y="91" text-anchor="end" font-size="12" fill="#1B2430"><title>set</title>set</text>
+<g class="mark"><title>set：136</title><rect x="190" y="74" width="274" height="26" fill="transparent"/><path d="M190 78H434.43Q438.43 78 438.43 82V92Q438.43 96 434.43 96H190Z" fill="#1F9E8F"/></g>
+<text x="444.43" y="91" text-anchor="start" font-size="12" fill="#1B2430">136</text>
+<text x="182" y="117" text-anchor="end" font-size="12" fill="#1B2430"><title>httpRequest</title>httpRequest</text>
+<g class="mark"><title>httpRequest：112</title><rect x="190" y="100" width="274" height="26" fill="transparent"/><path d="M190 104H390.59Q394.59 104 394.59 108V118Q394.59 122 390.59 122H190Z" fill="#1F9E8F"/></g>
+<text x="400.59" y="117" text-anchor="start" font-size="12" fill="#1B2430">112</text>
+<text x="182" y="143" text-anchor="end" font-size="12" fill="#1B2430"><title>scheduleTrigger</title>scheduleTrigger</text>
+<g class="mark"><title>scheduleTrigger：94</title><rect x="190" y="126" width="274" height="26" fill="transparent"/><path d="M190 130H357.71Q361.71 130 361.71 134V144Q361.71 148 357.71 148H190Z" fill="#1F9E8F"/></g>
+<text x="367.71" y="143" text-anchor="start" font-size="12" fill="#1B2430">94</text>
+<text x="182" y="169" text-anchor="end" font-size="12" fill="#1B2430"><title>googleSheets</title>googleSheets</text>
+<g class="mark"><title>googleSheets：88</title><rect x="190" y="152" width="274" height="26" fill="transparent"/><path d="M190 156H346.75Q350.75 156 350.75 160V170Q350.75 174 346.75 174H190Z" fill="#1F9E8F"/></g>
+<text x="356.75" y="169" text-anchor="start" font-size="12" fill="#1B2430">88</text>
+<text x="182" y="195" text-anchor="end" font-size="12" fill="#1B2430"><title>switch</title>switch</text>
+<g class="mark"><title>switch：83</title><rect x="190" y="178" width="274" height="26" fill="transparent"/><path d="M190 182H337.61Q341.61 182 341.61 186V196Q341.61 200 337.61 200H190Z" fill="#1F9E8F"/></g>
+<text x="347.61" y="195" text-anchor="start" font-size="12" fill="#1B2430">83</text>
+<text x="182" y="221" text-anchor="end" font-size="12" fill="#1B2430"><title>gmail</title>gmail</text>
+<g class="mark"><title>gmail：67</title><rect x="190" y="204" width="274" height="26" fill="transparent"/><path d="M190 208H308.39Q312.39 208 312.39 212V222Q312.39 226 308.39 226H190Z" fill="#1F9E8F"/></g>
+<text x="318.39" y="221" text-anchor="start" font-size="12" fill="#1B2430">67</text>
+<text x="182" y="247" text-anchor="end" font-size="12" fill="#1B2430"><title>slack</title>slack</text>
+<g class="mark"><title>slack：57</title><rect x="190" y="230" width="274" height="26" fill="transparent"/><path d="M190 234H290.12Q294.12 234 294.12 238V248Q294.12 252 290.12 252H190Z" fill="#1F9E8F"/></g>
+<text x="300.12" y="247" text-anchor="start" font-size="12" fill="#1B2430">57</text>
+<text x="182" y="273" text-anchor="end" font-size="12" fill="#1B2430"><title>formTrigger</title>formTrigger</text>
+<g class="mark"><title>formTrigger：55</title><rect x="190" y="256" width="274" height="26" fill="transparent"/><path d="M190 260H286.47Q290.47 260 290.47 264V274Q290.47 278 286.47 278H190Z" fill="#1F9E8F"/></g>
+<text x="296.47" y="273" text-anchor="start" font-size="12" fill="#1B2430">55</text>
+<text x="182" y="299" text-anchor="end" font-size="12" fill="#1B2430"><title>manualTrigger</title>manualTrigger</text>
+<g class="mark"><title>manualTrigger：51</title><rect x="190" y="282" width="274" height="26" fill="transparent"/><path d="M190 286H279.16Q283.16 286 283.16 290V300Q283.16 304 279.16 304H190Z" fill="#1F9E8F"/></g>
+<text x="289.16" y="299" text-anchor="start" font-size="12" fill="#1B2430">51</text>
+<text x="182" y="325" text-anchor="end" font-size="12" fill="#1B2430"><title>lc.outputParserStructured</title>lc.outputParserStructured</text>
+<g class="mark"><title>lc.outputParserStructured：50</title><rect x="190" y="308" width="274" height="26" fill="transparent"/><path d="M190 312H277.33Q281.33 312 281.33 316V326Q281.33 330 277.33 330H190Z" fill="#1F9E8F"/></g>
+<text x="287.33" y="325" text-anchor="start" font-size="12" fill="#1B2430">50</text>
+<text x="182" y="351" text-anchor="end" font-size="12" fill="#1B2430"><title>webhook</title>webhook</text>
+<g class="mark"><title>webhook：46</title><rect x="190" y="334" width="274" height="26" fill="transparent"/><path d="M190 338H270.03Q274.03 338 274.03 342V352Q274.03 356 270.03 356H190Z" fill="#1F9E8F"/></g>
+<text x="280.03" y="351" text-anchor="start" font-size="12" fill="#1B2430">46</text>
+<text x="182" y="377" text-anchor="end" font-size="12" fill="#1B2430"><title>lc.lmChatOpenAi</title>lc.lmChatOpenAi</text>
+<g class="mark"><title>lc.lmChatOpenAi：44</title><rect x="190" y="360" width="274" height="26" fill="transparent"/><path d="M190 364H266.37Q270.37 364 270.37 368V378Q270.37 382 266.37 382H190Z" fill="#1F9E8F"/></g>
+<text x="276.37" y="377" text-anchor="start" font-size="12" fill="#1B2430">44</text>
+<text x="182" y="403" text-anchor="end" font-size="12" fill="#1B2430"><title>errorTrigger</title>errorTrigger</text>
+<g class="mark"><title>errorTrigger：41</title><rect x="190" y="386" width="274" height="26" fill="transparent"/><path d="M190 390H260.89Q264.89 390 264.89 394V404Q264.89 408 260.89 408H190Z" fill="#1F9E8F"/></g>
+<text x="270.89" y="403" text-anchor="start" font-size="12" fill="#1B2430">41</text>
+<text x="327" y="450" text-anchor="middle" font-size="12" fill="#5B6673">使用的範本數</text>
+</svg><details><summary>資料表</summary><div class="table-wrap"><table>
+<thead><tr><th>節點</th><th>使用的範本數</th></tr></thead>
+<tbody><tr><td>if</td><td>148</td></tr><tr><td>code</td><td>141</td></tr><tr><td>set</td><td>136</td></tr><tr><td>httpRequest</td><td>112</td></tr><tr><td>scheduleTrigger</td><td>94</td></tr><tr><td>googleSheets</td><td>88</td></tr><tr><td>switch</td><td>83</td></tr><tr><td>gmail</td><td>67</td></tr><tr><td>slack</td><td>57</td></tr><tr><td>formTrigger</td><td>55</td></tr><tr><td>manualTrigger</td><td>51</td></tr><tr><td>lc.outputParserStructured</td><td>50</td></tr><tr><td>webhook</td><td>46</td></tr><tr><td>lc.lmChatOpenAi</td><td>44</td></tr><tr><td>errorTrigger</td><td>41</td></tr></tbody>
+</table></div></details></figure>
+<figure class="chart"><figcaption>觸發方式</figcaption><p class="note">統計範圍：期內建立且可分析的 170 筆範本；同一範本內相同節點只計一次。一個範本可有多種觸發方式。</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 276" role="img" aria-labelledby="c-triggers-t c-triggers-d">
+<title id="c-triggers-t">觸發方式</title>
+<desc id="c-triggers-d">scheduleTrigger：94；formTrigger：55；manualTrigger：51；webhook：46；errorTrigger：41；gmailTrigger：14；executeWorkflowTrigger：13；telegramTrigger：7</desc>
+<text x="182" y="13" text-anchor="end" font-size="12" fill="#5B6673">觸發類型</text>
+<line x1="190" y1="22" x2="190" y2="230" stroke="#AEB7C2" stroke-width="1"/>
+<text x="190" y="247" text-anchor="middle" font-size="11" fill="#5B6673">0</text>
+<line x1="258.5" y1="22" x2="258.5" y2="230" stroke="#E5E9EE" stroke-width="1"/>
+<text x="258.5" y="247" text-anchor="middle" font-size="11" fill="#5B6673">25</text>
+<line x1="327" y1="22" x2="327" y2="230" stroke="#E5E9EE" stroke-width="1"/>
+<text x="327" y="247" text-anchor="middle" font-size="11" fill="#5B6673">50</text>
+<line x1="395.5" y1="22" x2="395.5" y2="230" stroke="#E5E9EE" stroke-width="1"/>
+<text x="395.5" y="247" text-anchor="middle" font-size="11" fill="#5B6673">75</text>
+<line x1="464" y1="22" x2="464" y2="230" stroke="#E5E9EE" stroke-width="1"/>
+<text x="464" y="247" text-anchor="middle" font-size="11" fill="#5B6673">100</text>
+<text x="182" y="39" text-anchor="end" font-size="12" fill="#1B2430"><title>scheduleTrigger</title>scheduleTrigger</text>
+<g class="mark"><title>scheduleTrigger：94</title><rect x="190" y="22" width="274" height="26" fill="transparent"/><path d="M190 26H443.56Q447.56 26 447.56 30V40Q447.56 44 443.56 44H190Z" fill="#1F9E8F"/></g>
+<text x="453.56" y="39" text-anchor="start" font-size="12" fill="#1B2430">94</text>
+<text x="182" y="65" text-anchor="end" font-size="12" fill="#1B2430"><title>formTrigger</title>formTrigger</text>
+<g class="mark"><title>formTrigger：55</title><rect x="190" y="48" width="274" height="26" fill="transparent"/><path d="M190 52H336.7Q340.7 52 340.7 56V66Q340.7 70 336.7 70H190Z" fill="#1F9E8F"/></g>
+<text x="346.7" y="65" text-anchor="start" font-size="12" fill="#1B2430">55</text>
+<text x="182" y="91" text-anchor="end" font-size="12" fill="#1B2430"><title>manualTrigger</title>manualTrigger</text>
+<g class="mark"><title>manualTrigger：51</title><rect x="190" y="74" width="274" height="26" fill="transparent"/><path d="M190 78H325.74Q329.74 78 329.74 82V92Q329.74 96 325.74 96H190Z" fill="#1F9E8F"/></g>
+<text x="335.74" y="91" text-anchor="start" font-size="12" fill="#1B2430">51</text>
+<text x="182" y="117" text-anchor="end" font-size="12" fill="#1B2430"><title>webhook</title>webhook</text>
+<g class="mark"><title>webhook：46</title><rect x="190" y="100" width="274" height="26" fill="transparent"/><path d="M190 104H312.04Q316.04 104 316.04 108V118Q316.04 122 312.04 122H190Z" fill="#1F9E8F"/></g>
+<text x="322.04" y="117" text-anchor="start" font-size="12" fill="#1B2430">46</text>
+<text x="182" y="143" text-anchor="end" font-size="12" fill="#1B2430"><title>errorTrigger</title>errorTrigger</text>
+<g class="mark"><title>errorTrigger：41</title><rect x="190" y="126" width="274" height="26" fill="transparent"/><path d="M190 130H298.34Q302.34 130 302.34 134V144Q302.34 148 298.34 148H190Z" fill="#1F9E8F"/></g>
+<text x="308.34" y="143" text-anchor="start" font-size="12" fill="#1B2430">41</text>
+<text x="182" y="169" text-anchor="end" font-size="12" fill="#1B2430"><title>gmailTrigger</title>gmailTrigger</text>
+<g class="mark"><title>gmailTrigger：14</title><rect x="190" y="152" width="274" height="26" fill="transparent"/><path d="M190 156H224.36Q228.36 156 228.36 160V170Q228.36 174 224.36 174H190Z" fill="#1F9E8F"/></g>
+<text x="234.36" y="169" text-anchor="start" font-size="12" fill="#1B2430">14</text>
+<text x="182" y="195" text-anchor="end" font-size="12" fill="#1B2430"><title>executeWorkflowTrigger</title>executeWorkflowTrigger</text>
+<g class="mark"><title>executeWorkflowTrigger：13</title><rect x="190" y="178" width="274" height="26" fill="transparent"/><path d="M190 182H221.62Q225.62 182 225.62 186V196Q225.62 200 221.62 200H190Z" fill="#1F9E8F"/></g>
+<text x="231.62" y="195" text-anchor="start" font-size="12" fill="#1B2430">13</text>
+<text x="182" y="221" text-anchor="end" font-size="12" fill="#1B2430"><title>telegramTrigger</title>telegramTrigger</text>
+<g class="mark"><title>telegramTrigger：7</title><rect x="190" y="204" width="274" height="26" fill="transparent"/><path d="M190 208H205.18Q209.18 208 209.18 212V222Q209.18 226 205.18 226H190Z" fill="#1F9E8F"/></g>
+<text x="215.18" y="221" text-anchor="start" font-size="12" fill="#1B2430">7</text>
+<text x="327" y="268" text-anchor="middle" font-size="12" fill="#5B6673">使用的範本數</text>
+</svg><details><summary>資料表</summary><div class="table-wrap"><table>
+<thead><tr><th>觸發類型</th><th>使用的範本數</th></tr></thead>
+<tbody><tr><td>scheduleTrigger</td><td>94</td></tr><tr><td>formTrigger</td><td>55</td></tr><tr><td>manualTrigger</td><td>51</td></tr><tr><td>webhook</td><td>46</td></tr><tr><td>errorTrigger</td><td>41</td></tr><tr><td>gmailTrigger</td><td>14</td></tr><tr><td>executeWorkflowTrigger</td><td>13</td></tr><tr><td>telegramTrigger</td><td>7</td></tr></tbody>
+</table></div></details></figure>
+<figure class="chart"><figcaption>錯誤處理比例</figcaption><p class="note">統計範圍：期內建立且可分析的 170 筆範本；「有錯誤處理」只計設定錯誤工作流、含 Error Trigger，或節點使用錯誤輸出分支（continueErrorOutput）者。無上述訊號且只設 continueRegularOutput 或 continueOnFail: true（失敗後照常繼續）者另列，不計入有錯誤處理。「未知」為清單內無法分析者。</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 130" role="img" aria-labelledby="c-errors-t c-errors-d">
+<title id="c-errors-t">錯誤處理比例</title>
+<desc id="c-errors-d">有錯誤處理（錯誤工作流／Error Trigger／錯誤輸出分支） 95（55.9%）；僅設失敗後繼續（continueRegularOutput 或 continueOnFail: true，等同忽略錯誤） 36（21.2%）；無錯誤處理 39（22.9%）；未知 0（0.0%）</desc>
+<g class="mark"><title>有錯誤處理（錯誤工作流／Error Trigger／錯誤輸出分支）：95（55.9%）</title><rect x="40" y="22" width="257.29" height="44" fill="#1F9E8F"/></g>
+<text x="168.65" y="49" text-anchor="middle" font-size="13" fill="#0B1520" font-weight="700"><title>有錯誤處理（錯誤工作流／Error Trigger／錯誤輸出分支）：95（55.9%）</title>55.9%</text>
+<g class="mark"><title>僅設失敗後繼續（continueRegularOutput 或 continueOnFail: true，等同忽略錯誤）：36（21.2%）</title><rect x="299.29" y="22" width="96.26" height="44" fill="#7FB2E5"/></g>
+<text x="347.42" y="49" text-anchor="middle" font-size="13" fill="#0B1520" font-weight="700"><title>僅設失敗後繼續（continueRegularOutput 或 continueOnFail: true，等同忽略錯誤）：36（21.2%）</title>21.2%</text>
+<g class="mark"><title>無錯誤處理：39（22.9%）</title><rect x="397.55" y="22" width="104.45" height="44" fill="#E8833A"/></g>
+<text x="449.78" y="49" text-anchor="middle" font-size="13" fill="#0B1520" font-weight="700"><title>無錯誤處理：39（22.9%）</title>22.9%</text>
+<line x1="40" y1="69" x2="40" y2="74" stroke="#AEB7C2" stroke-width="1"/>
+<text x="40" y="88" text-anchor="middle" font-size="11" fill="#5B6673">0%</text>
+<line x1="156" y1="69" x2="156" y2="74" stroke="#AEB7C2" stroke-width="1"/>
+<text x="156" y="88" text-anchor="middle" font-size="11" fill="#5B6673">25%</text>
+<line x1="272" y1="69" x2="272" y2="74" stroke="#AEB7C2" stroke-width="1"/>
+<text x="272" y="88" text-anchor="middle" font-size="11" fill="#5B6673">50%</text>
+<line x1="388" y1="69" x2="388" y2="74" stroke="#AEB7C2" stroke-width="1"/>
+<text x="388" y="88" text-anchor="middle" font-size="11" fill="#5B6673">75%</text>
+<line x1="504" y1="69" x2="504" y2="74" stroke="#AEB7C2" stroke-width="1"/>
+<text x="504" y="88" text-anchor="middle" font-size="11" fill="#5B6673">100%</text>
+<text x="272" y="124" text-anchor="middle" font-size="12" fill="#5B6673">占比（%）</text>
+<text x="16" y="44" text-anchor="middle" font-size="12" fill="#5B6673" transform="rotate(-90 16 44)">範本</text>
+</svg><ul class="legend"><li><span class="swatch" style="background:#1F9E8F"></span>有錯誤處理（錯誤工作流／Error Trigger／錯誤輸出分支） 95（55.9%）</li><li><span class="swatch" style="background:#7FB2E5"></span>僅設失敗後繼續（continueRegularOutput 或 continueOnFail: true，等同忽略錯誤） 36（21.2%）</li><li><span class="swatch" style="background:#E8833A"></span>無錯誤處理 39（22.9%）</li><li><span class="swatch" style="background:#9AA3AD"></span>未知 0（0.0%）</li></ul><div class="stat"><span class="stat-label">含 LangChain 節點的範本占比</span><span class="stat-value">52.9%</span><span class="stat-sub">90／170 個範本</span></div><details><summary>資料表</summary><div class="table-wrap"><table>
+<thead><tr><th>分類</th><th>範本數</th><th>占比</th></tr></thead>
+<tbody><tr><td>有錯誤處理（錯誤工作流／Error Trigger／錯誤輸出分支）</td><td>95</td><td>55.9%</td></tr><tr><td>僅設失敗後繼續（continueRegularOutput 或 continueOnFail: true，等同忽略錯誤）</td><td>36</td><td>21.2%</td></tr><tr><td>無錯誤處理</td><td>39</td><td>22.9%</td></tr><tr><td>未知</td><td>0</td><td>0.0%</td></tr></tbody>
+</table></div></details></figure>
+<figure class="chart"><figcaption>節點數分布</figcaption><p class="note">統計範圍：期內建立且可分析的 170 筆範本，不含便利貼節點。</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" role="img" aria-labelledby="c-buckets-t c-buckets-d">
+<title id="c-buckets-t">節點數分布</title>
+<desc id="c-buckets-d">1-5：3；6-10：21；11-20：47；21-40：60；41+：39</desc>
+<line x1="56" y1="238" x2="508" y2="238" stroke="#AEB7C2" stroke-width="1"/>
+<text x="50" y="242" text-anchor="end" font-size="11" fill="#5B6673">0</text>
+<line x1="56" y1="165.33" x2="508" y2="165.33" stroke="#E5E9EE" stroke-width="1"/>
+<text x="50" y="169.33" text-anchor="end" font-size="11" fill="#5B6673">20</text>
+<line x1="56" y1="92.67" x2="508" y2="92.67" stroke="#E5E9EE" stroke-width="1"/>
+<text x="50" y="96.67" text-anchor="end" font-size="11" fill="#5B6673">40</text>
+<line x1="56" y1="20" x2="508" y2="20" stroke="#E5E9EE" stroke-width="1"/>
+<text x="50" y="24" text-anchor="end" font-size="11" fill="#5B6673">60</text>
+<g class="mark"><title>1-5：3</title><rect x="56" y="20" width="90.4" height="218" fill="transparent"/><path d="M81.2 238V231.1Q81.2 227.1 85.2 227.1H117.2Q121.2 227.1 121.2 231.1V238Z" fill="#1F9E8F"/></g>
+<text x="101.2" y="222.1" text-anchor="middle" font-size="12" fill="#1B2430">3</text>
+<text x="101.2" y="255" text-anchor="middle" font-size="11" fill="#5B6673">1-5</text>
+<g class="mark"><title>6-10：21</title><rect x="146.4" y="20" width="90.4" height="218" fill="transparent"/><path d="M171.6 238V165.7Q171.6 161.7 175.6 161.7H207.6Q211.6 161.7 211.6 165.7V238Z" fill="#1F9E8F"/></g>
+<text x="191.6" y="156.7" text-anchor="middle" font-size="12" fill="#1B2430">21</text>
+<text x="191.6" y="255" text-anchor="middle" font-size="11" fill="#5B6673">6-10</text>
+<g class="mark"><title>11-20：47</title><rect x="236.8" y="20" width="90.4" height="218" fill="transparent"/><path d="M262 238V71.23Q262 67.23 266 67.23H298Q302 67.23 302 71.23V238Z" fill="#1F9E8F"/></g>
+<text x="282" y="62.23" text-anchor="middle" font-size="12" fill="#1B2430">47</text>
+<text x="282" y="255" text-anchor="middle" font-size="11" fill="#5B6673">11-20</text>
+<g class="mark"><title>21-40：60</title><rect x="327.2" y="20" width="90.4" height="218" fill="transparent"/><path d="M352.4 238V24Q352.4 20 356.4 20H388.4Q392.4 20 392.4 24V238Z" fill="#1F9E8F"/></g>
+<text x="372.4" y="15" text-anchor="middle" font-size="12" fill="#1B2430">60</text>
+<text x="372.4" y="255" text-anchor="middle" font-size="11" fill="#5B6673">21-40</text>
+<g class="mark"><title>41+：39</title><rect x="417.6" y="20" width="90.4" height="218" fill="transparent"/><path d="M442.8 238V100.3Q442.8 96.3 446.8 96.3H478.8Q482.8 96.3 482.8 100.3V238Z" fill="#1F9E8F"/></g>
+<text x="462.8" y="91.3" text-anchor="middle" font-size="12" fill="#1B2430">39</text>
+<text x="462.8" y="255" text-anchor="middle" font-size="11" fill="#5B6673">41+</text>
+<text x="282" y="294" text-anchor="middle" font-size="12" fill="#5B6673">每個範本的節點數</text>
+<text x="14" y="129" text-anchor="middle" font-size="12" fill="#5B6673" transform="rotate(-90 14 129)">範本數</text>
+</svg><details><summary>資料表</summary><div class="table-wrap"><table>
+<thead><tr><th>每個範本的節點數</th><th>範本數</th></tr></thead>
+<tbody><tr><td>1-5</td><td>3</td></tr><tr><td>6-10</td><td>21</td></tr><tr><td>11-20</td><td>47</td></tr><tr><td>21-40</td><td>60</td></tr><tr><td>41+</td><td>39</td></tr></tbody>
+</table></div></details></figure>
+<figure class="chart"><figcaption>發行版本（近 12 週）</figcaption><ul class="legend"><li><span class="swatch" style="background:#1F9E8F"></span>穩定版（下段）</li><li><span class="swatch" style="background:#E8833A"></span>預發版（上段）</li></ul><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" role="img" aria-labelledby="c-releases-t c-releases-d">
+<title id="c-releases-t">發行版本（近 12 週）</title>
+<desc id="c-releases-d">2026-09-21：穩定版 7、預發版 4；2026-09-28：穩定版 4、預發版 3；2026-10-05：穩定版 6、預發版 4；2026-10-12：穩定版 6、預發版 4；2026-10-19：穩定版 6、預發版 4；2026-10-26：穩定版 9、預發版 6；2026-11-02：穩定版 4、預發版 5；2026-11-09：穩定版 11、預發版 6；2026-11-16：穩定版 7、預發版 5；2026-11-23：穩定版 7、預發版 7；2026-11-30：穩定版 8、預發版 5；2026-12-07：穩定版 9、預發版 2</desc>
+<line x1="56" y1="238" x2="508" y2="238" stroke="#AEB7C2" stroke-width="1"/>
+<text x="50" y="242" text-anchor="end" font-size="11" fill="#5B6673">0</text>
+<line x1="56" y1="183.5" x2="508" y2="183.5" stroke="#E5E9EE" stroke-width="1"/>
+<text x="50" y="187.5" text-anchor="end" font-size="11" fill="#5B6673">5</text>
+<line x1="56" y1="129" x2="508" y2="129" stroke="#E5E9EE" stroke-width="1"/>
+<text x="50" y="133" text-anchor="end" font-size="11" fill="#5B6673">10</text>
+<line x1="56" y1="74.5" x2="508" y2="74.5" stroke="#E5E9EE" stroke-width="1"/>
+<text x="50" y="78.5" text-anchor="end" font-size="11" fill="#5B6673">15</text>
+<line x1="56" y1="20" x2="508" y2="20" stroke="#E5E9EE" stroke-width="1"/>
+<text x="50" y="24" text-anchor="end" font-size="11" fill="#5B6673">20</text>
+<g class="mark"><title>2026-09-21 起一週：穩定版 7、預發版 4</title><rect x="56" y="20" width="37.67" height="218" fill="transparent"/><path d="M60.71 238V161.7Q60.71 161.7 60.71 161.7H88.96Q88.96 161.7 88.96 161.7V238Z" fill="#1F9E8F"/><path d="M60.71 159.7V122.1Q60.71 118.1 64.71 118.1H84.96Q88.96 118.1 88.96 122.1V159.7Z" fill="#E8833A"/></g>
+<text x="74.83" y="203.85" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-09-21 起一週：穩定版 7、預發版 4</title>7</text>
+<text x="74.83" y="142.9" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-09-21 起一週：穩定版 7、預發版 4</title>4</text>
+<text x="74.83" y="113.1" text-anchor="middle" font-size="12" fill="#1B2430" font-weight="700">11</text>
+<text x="78.83" y="251" text-anchor="end" font-size="11" fill="#5B6673" transform="rotate(-35 78.83 251)">09/21</text>
+<g class="mark"><title>2026-09-28 起一週：穩定版 4、預發版 3</title><rect x="93.67" y="20" width="37.67" height="218" fill="transparent"/><path d="M98.37 238V194.4Q98.37 194.4 98.37 194.4H126.62Q126.62 194.4 126.62 194.4V238Z" fill="#1F9E8F"/><path d="M98.37 192.4V165.7Q98.37 161.7 102.37 161.7H122.62Q126.62 161.7 126.62 165.7V192.4Z" fill="#E8833A"/></g>
+<text x="112.5" y="220.2" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-09-28 起一週：穩定版 4、預發版 3</title>4</text>
+<text x="112.5" y="181.05" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-09-28 起一週：穩定版 4、預發版 3</title>3</text>
+<text x="112.5" y="156.7" text-anchor="middle" font-size="12" fill="#1B2430" font-weight="700">7</text>
+<text x="116.5" y="251" text-anchor="end" font-size="11" fill="#5B6673" transform="rotate(-35 116.5 251)">09/28</text>
+<g class="mark"><title>2026-10-05 起一週：穩定版 6、預發版 4</title><rect x="131.33" y="20" width="37.67" height="218" fill="transparent"/><path d="M136.04 238V172.6Q136.04 172.6 136.04 172.6H164.29Q164.29 172.6 164.29 172.6V238Z" fill="#1F9E8F"/><path d="M136.04 170.6V133Q136.04 129 140.04 129H160.29Q164.29 129 164.29 133V170.6Z" fill="#E8833A"/></g>
+<text x="150.17" y="209.3" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-10-05 起一週：穩定版 6、預發版 4</title>6</text>
+<text x="150.17" y="153.8" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-10-05 起一週：穩定版 6、預發版 4</title>4</text>
+<text x="150.17" y="124" text-anchor="middle" font-size="12" fill="#1B2430" font-weight="700">10</text>
+<text x="154.17" y="251" text-anchor="end" font-size="11" fill="#5B6673" transform="rotate(-35 154.17 251)">10/05</text>
+<g class="mark"><title>2026-10-12 起一週：穩定版 6、預發版 4</title><rect x="169" y="20" width="37.67" height="218" fill="transparent"/><path d="M173.71 238V172.6Q173.71 172.6 173.71 172.6H201.96Q201.96 172.6 201.96 172.6V238Z" fill="#1F9E8F"/><path d="M173.71 170.6V133Q173.71 129 177.71 129H197.96Q201.96 129 201.96 133V170.6Z" fill="#E8833A"/></g>
+<text x="187.83" y="209.3" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-10-12 起一週：穩定版 6、預發版 4</title>6</text>
+<text x="187.83" y="153.8" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-10-12 起一週：穩定版 6、預發版 4</title>4</text>
+<text x="187.83" y="124" text-anchor="middle" font-size="12" fill="#1B2430" font-weight="700">10</text>
+<text x="191.83" y="251" text-anchor="end" font-size="11" fill="#5B6673" transform="rotate(-35 191.83 251)">10/12</text>
+<g class="mark"><title>2026-10-19 起一週：穩定版 6、預發版 4</title><rect x="206.67" y="20" width="37.67" height="218" fill="transparent"/><path d="M211.38 238V172.6Q211.38 172.6 211.38 172.6H239.63Q239.63 172.6 239.63 172.6V238Z" fill="#1F9E8F"/><path d="M211.38 170.6V133Q211.38 129 215.38 129H235.63Q239.63 129 239.63 133V170.6Z" fill="#E8833A"/></g>
+<text x="225.5" y="209.3" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-10-19 起一週：穩定版 6、預發版 4</title>6</text>
+<text x="225.5" y="153.8" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-10-19 起一週：穩定版 6、預發版 4</title>4</text>
+<text x="225.5" y="124" text-anchor="middle" font-size="12" fill="#1B2430" font-weight="700">10</text>
+<text x="229.5" y="251" text-anchor="end" font-size="11" fill="#5B6673" transform="rotate(-35 229.5 251)">10/19</text>
+<g class="mark"><title>2026-10-26 起一週：穩定版 9、預發版 6</title><rect x="244.33" y="20" width="37.67" height="218" fill="transparent"/><path d="M249.04 238V139.9Q249.04 139.9 249.04 139.9H277.29Q277.29 139.9 277.29 139.9V238Z" fill="#1F9E8F"/><path d="M249.04 137.9V78.5Q249.04 74.5 253.04 74.5H273.29Q277.29 74.5 277.29 78.5V137.9Z" fill="#E8833A"/></g>
+<text x="263.17" y="192.95" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-10-26 起一週：穩定版 9、預發版 6</title>9</text>
+<text x="263.17" y="110.2" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-10-26 起一週：穩定版 9、預發版 6</title>6</text>
+<text x="263.17" y="69.5" text-anchor="middle" font-size="12" fill="#1B2430" font-weight="700">15</text>
+<text x="267.17" y="251" text-anchor="end" font-size="11" fill="#5B6673" transform="rotate(-35 267.17 251)">10/26</text>
+<g class="mark"><title>2026-11-02 起一週：穩定版 4、預發版 5</title><rect x="282" y="20" width="37.67" height="218" fill="transparent"/><path d="M286.71 238V194.4Q286.71 194.4 286.71 194.4H314.96Q314.96 194.4 314.96 194.4V238Z" fill="#1F9E8F"/><path d="M286.71 192.4V143.9Q286.71 139.9 290.71 139.9H310.96Q314.96 139.9 314.96 143.9V192.4Z" fill="#E8833A"/></g>
+<text x="300.83" y="220.2" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-11-02 起一週：穩定版 4、預發版 5</title>4</text>
+<text x="300.83" y="170.15" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-11-02 起一週：穩定版 4、預發版 5</title>5</text>
+<text x="300.83" y="134.9" text-anchor="middle" font-size="12" fill="#1B2430" font-weight="700">9</text>
+<text x="304.83" y="251" text-anchor="end" font-size="11" fill="#5B6673" transform="rotate(-35 304.83 251)">11/02</text>
+<g class="mark"><title>2026-11-09 起一週：穩定版 11、預發版 6</title><rect x="319.67" y="20" width="37.67" height="218" fill="transparent"/><path d="M324.37 238V118.1Q324.37 118.1 324.37 118.1H352.62Q352.62 118.1 352.62 118.1V238Z" fill="#1F9E8F"/><path d="M324.37 116.1V56.7Q324.37 52.7 328.37 52.7H348.62Q352.62 52.7 352.62 56.7V116.1Z" fill="#E8833A"/></g>
+<text x="338.5" y="182.05" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-11-09 起一週：穩定版 11、預發版 6</title>11</text>
+<text x="338.5" y="88.4" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-11-09 起一週：穩定版 11、預發版 6</title>6</text>
+<text x="338.5" y="47.7" text-anchor="middle" font-size="12" fill="#1B2430" font-weight="700">17</text>
+<text x="342.5" y="251" text-anchor="end" font-size="11" fill="#5B6673" transform="rotate(-35 342.5 251)">11/09</text>
+<g class="mark"><title>2026-11-16 起一週：穩定版 7、預發版 5</title><rect x="357.33" y="20" width="37.67" height="218" fill="transparent"/><path d="M362.04 238V161.7Q362.04 161.7 362.04 161.7H390.29Q390.29 161.7 390.29 161.7V238Z" fill="#1F9E8F"/><path d="M362.04 159.7V111.2Q362.04 107.2 366.04 107.2H386.29Q390.29 107.2 390.29 111.2V159.7Z" fill="#E8833A"/></g>
+<text x="376.17" y="203.85" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-11-16 起一週：穩定版 7、預發版 5</title>7</text>
+<text x="376.17" y="137.45" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-11-16 起一週：穩定版 7、預發版 5</title>5</text>
+<text x="376.17" y="102.2" text-anchor="middle" font-size="12" fill="#1B2430" font-weight="700">12</text>
+<text x="380.17" y="251" text-anchor="end" font-size="11" fill="#5B6673" transform="rotate(-35 380.17 251)">11/16</text>
+<g class="mark"><title>2026-11-23 起一週：穩定版 7、預發版 7</title><rect x="395" y="20" width="37.67" height="218" fill="transparent"/><path d="M399.71 238V161.7Q399.71 161.7 399.71 161.7H427.96Q427.96 161.7 427.96 161.7V238Z" fill="#1F9E8F"/><path d="M399.71 159.7V89.4Q399.71 85.4 403.71 85.4H423.96Q427.96 85.4 427.96 89.4V159.7Z" fill="#E8833A"/></g>
+<text x="413.83" y="203.85" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-11-23 起一週：穩定版 7、預發版 7</title>7</text>
+<text x="413.83" y="126.55" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-11-23 起一週：穩定版 7、預發版 7</title>7</text>
+<text x="413.83" y="80.4" text-anchor="middle" font-size="12" fill="#1B2430" font-weight="700">14</text>
+<text x="417.83" y="251" text-anchor="end" font-size="11" fill="#5B6673" transform="rotate(-35 417.83 251)">11/23</text>
+<g class="mark"><title>2026-11-30 起一週：穩定版 8、預發版 5</title><rect x="432.67" y="20" width="37.67" height="218" fill="transparent"/><path d="M437.37 238V150.8Q437.37 150.8 437.37 150.8H465.62Q465.62 150.8 465.62 150.8V238Z" fill="#1F9E8F"/><path d="M437.37 148.8V100.3Q437.37 96.3 441.37 96.3H461.62Q465.62 96.3 465.62 100.3V148.8Z" fill="#E8833A"/></g>
+<text x="451.5" y="198.4" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-11-30 起一週：穩定版 8、預發版 5</title>8</text>
+<text x="451.5" y="126.55" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-11-30 起一週：穩定版 8、預發版 5</title>5</text>
+<text x="451.5" y="91.3" text-anchor="middle" font-size="12" fill="#1B2430" font-weight="700">13</text>
+<text x="455.5" y="251" text-anchor="end" font-size="11" fill="#5B6673" transform="rotate(-35 455.5 251)">11/30</text>
+<g class="mark"><title>2026-12-07 起一週：穩定版 9、預發版 2</title><rect x="470.33" y="20" width="37.67" height="218" fill="transparent"/><path d="M475.04 238V139.9Q475.04 139.9 475.04 139.9H503.29Q503.29 139.9 503.29 139.9V238Z" fill="#1F9E8F"/><path d="M475.04 137.9V122.1Q475.04 118.1 479.04 118.1H499.29Q503.29 118.1 503.29 122.1V137.9Z" fill="#E8833A"/></g>
+<text x="489.17" y="192.95" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-12-07 起一週：穩定版 9、預發版 2</title>9</text>
+<text x="489.17" y="132" text-anchor="middle" font-size="11" fill="#0B1520"><title>2026-12-07 起一週：穩定版 9、預發版 2</title>2</text>
+<text x="489.17" y="113.1" text-anchor="middle" font-size="12" fill="#1B2430" font-weight="700">11</text>
+<text x="493.17" y="251" text-anchor="end" font-size="11" fill="#5B6673" transform="rotate(-35 493.17 251)">12/07</text>
+<text x="282" y="294" text-anchor="middle" font-size="12" fill="#5B6673">週起始日</text>
+<text x="14" y="129" text-anchor="middle" font-size="12" fill="#5B6673" transform="rotate(-90 14 129)">發行版本數</text>
+</svg><details><summary>資料表</summary><div class="table-wrap"><table>
+<thead><tr><th>週起始日</th><th>穩定版</th><th>預發版</th><th>合計</th></tr></thead>
+<tbody><tr><td>2026-09-21</td><td>7</td><td>4</td><td>11</td></tr><tr><td>2026-09-28</td><td>4</td><td>3</td><td>7</td></tr><tr><td>2026-10-05</td><td>6</td><td>4</td><td>10</td></tr><tr><td>2026-10-12</td><td>6</td><td>4</td><td>10</td></tr><tr><td>2026-10-19</td><td>6</td><td>4</td><td>10</td></tr><tr><td>2026-10-26</td><td>9</td><td>6</td><td>15</td></tr><tr><td>2026-11-02</td><td>4</td><td>5</td><td>9</td></tr><tr><td>2026-11-09</td><td>11</td><td>6</td><td>17</td></tr><tr><td>2026-11-16</td><td>7</td><td>5</td><td>12</td></tr><tr><td>2026-11-23</td><td>7</td><td>7</td><td>14</td></tr><tr><td>2026-11-30</td><td>8</td><td>5</td><td>13</td></tr><tr><td>2026-12-07</td><td>9</td><td>2</td><td>11</td></tr></tbody>
+</table></div></details></figure>
+</div>
+</section>
+<section>
+<h2>本週 GitHub 固定發行版</h2>
+<div class="table-wrap"><table class=""><thead><tr><th>版本</th><th>發行時間（臺北）</th><th>類型</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/n8n-io/n8n/releases/tag/n8n%403.5.6" target="_blank" rel="noopener noreferrer">n8n@3.5.6</a></td><td>2026-12-10 16:42</td><td><span class="badge stable">穩定版</span></td></tr>
+<tr><td><a href="https://github.com/n8n-io/n8n/releases/tag/n8n%403.6.1" target="_blank" rel="noopener noreferrer">n8n@3.6.1</a></td><td>2026-12-10 16:24</td><td><span class="badge pre">預發版</span></td></tr>
+<tr><td><a href="https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.9" target="_blank" rel="noopener noreferrer">n8n@2.50.9</a></td><td>2026-12-10 16:11</td><td><span class="badge stable">穩定版</span></td></tr>
+<tr><td><a href="https://github.com/n8n-io/n8n/releases/tag/n8n%401.123.106" target="_blank" rel="noopener noreferrer">n8n@1.123.106</a></td><td>2026-12-10 16:10</td><td><span class="badge stable">穩定版</span></td></tr>
+<tr><td><a href="https://github.com/n8n-io/n8n/releases/tag/n8n%401.123.105" target="_blank" rel="noopener noreferrer">n8n@1.123.105</a></td><td>2026-12-09 16:38</td><td><span class="badge stable">穩定版</span></td></tr>
+<tr><td><a href="https://github.com/n8n-io/n8n/releases/tag/n8n%403.5.5" target="_blank" rel="noopener noreferrer">n8n@3.5.5</a></td><td>2026-12-09 16:33</td><td><span class="badge stable">穩定版</span></td></tr>
+<tr><td><a href="https://github.com/n8n-io/n8n/releases/tag/n8n%403.6.0" target="_blank" rel="noopener noreferrer">n8n@3.6.0</a></td><td>2026-12-08 18:16</td><td><span class="badge pre">預發版</span></td></tr>
+<tr><td><a href="https://github.com/n8n-io/n8n/releases/tag/n8n%401.123.104" target="_blank" rel="noopener noreferrer">n8n@1.123.104</a></td><td>2026-12-07 16:46</td><td><span class="badge stable">穩定版</span></td></tr>
+<tr><td><a href="https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.8" target="_blank" rel="noopener noreferrer">n8n@2.50.8</a></td><td>2026-12-07 16:20</td><td><span class="badge stable">穩定版</span></td></tr>
+<tr><td><a href="https://github.com/n8n-io/n8n/releases/tag/n8n%403.4.5" target="_blank" rel="noopener noreferrer">n8n@3.4.5</a></td><td>2026-12-07 16:19</td><td><span class="badge stable">穩定版</span></td></tr>
+<tr><td><a href="https://github.com/n8n-io/n8n/releases/tag/n8n%403.5.4" target="_blank" rel="noopener noreferrer">n8n@3.5.4</a></td><td>2026-12-07 16:19</td><td><span class="badge stable">穩定版</span></td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>安全公告</h2>
+<div class="table-wrap"><table class="advisories"><thead><tr><th>公告</th><th>嚴重度</th><th>摘要</th><th>修補版本</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/n8n-io/n8n/security/advisories/GHSA-wmc2-39vm-5q69" target="_blank" rel="noopener noreferrer">GHSA-wmc2-39vm-5q69</a><br><small>2026-12-10 16:52</small></td><td><span class="badge sev-high">高 High</span></td><td>資料處理原型污染</td><td><code>&gt;= 1.123.106</code> <code>&gt;= 2.50.9</code> <code>&gt;= 3.5.6</code> <code>&gt;= 3.6.1</code></td></tr>
+<tr><td><a href="https://github.com/n8n-io/n8n/security/advisories/GHSA-crff-57pm-j5ph" target="_blank" rel="noopener noreferrer">GHSA-crff-57pm-j5ph</a><br><small>2026-12-10 16:52</small></td><td><span class="badge sev-high">高 High</span></td><td>憑證欄位儲存型跨站腳本</td><td><code>&gt;= 2.50.9</code> <code>&gt;= 3.5.6</code> <code>&gt;= 3.6.1</code></td></tr>
+<tr><td><a href="https://github.com/n8n-io/n8n/security/advisories/GHSA-3jgj-pgcx-f7g2" target="_blank" rel="noopener noreferrer">GHSA-3jgj-pgcx-f7g2</a><br><small>2026-12-10 16:53</small></td><td><span class="badge sev-medium">中 Medium</span></td><td>OAuth 回呼加密處理</td><td><code>&gt;= 2.50.9</code> <code>&gt;= 3.5.6</code> <code>&gt;= 3.6.1</code></td></tr>
+<tr><td><a href="https://github.com/n8n-io/n8n/security/advisories/GHSA-hgrm-32rp-xj83" target="_blank" rel="noopener noreferrer">GHSA-hgrm-32rp-xj83</a><br><small>2026-12-10 16:52</small></td><td><span class="badge sev-medium">中 Medium</span></td><td>Chat Trigger 測試模式驗證</td><td><code>&gt;= 2.38.0</code></td></tr>
+<tr><td><a href="https://github.com/n8n-io/n8n/security/advisories/GHSA-2hp6-wg77-qcr7" target="_blank" rel="noopener noreferrer">GHSA-2hp6-wg77-qcr7</a><br><small>2026-12-10 16:53</small></td><td><span class="badge sev-medium">中 Medium</span></td><td>Source Control 檔案寫入範圍</td><td><code>&gt;= 1.123.83</code> <code>&gt;= 2.42.1</code> <code>&gt;= 2.41.4</code></td></tr>
+<tr><td><a href="https://github.com/n8n-io/n8n/security/advisories/GHSA-fjj8-gr6h-jqvj" target="_blank" rel="noopener noreferrer">GHSA-fjj8-gr6h-jqvj</a><br><small>2026-12-10 16:52</small></td><td><span class="badge sev-medium">中 Medium</span></td><td>節點圖示端點的檔案存取</td><td><code>&gt;= 1.123.106</code> <code>&gt;= 2.50.9</code> <code>&gt;= 3.5.6</code> <code>&gt;= 3.6.1</code></td></tr>
+<tr><td><a href="https://github.com/n8n-io/n8n/security/advisories/GHSA-892g-7hjg-m9qv" target="_blank" rel="noopener noreferrer">GHSA-892g-7hjg-m9qv</a><br><small>2026-12-10 16:53</small></td><td><span class="badge sev-medium">中 Medium</span></td><td>Assistant 瀏覽器工具的腳本執行風險</td><td><code>&gt;= 2.50.9</code> <code>&gt;= 3.5.6</code> <code>&gt;= 3.6.1</code></td></tr>
+<tr><td><a href="https://github.com/n8n-io/n8n/security/advisories/GHSA-3gj2-h35g-8228" target="_blank" rel="noopener noreferrer">GHSA-3gj2-h35g-8228</a><br><small>2026-12-10 16:52</small></td><td><span class="badge sev-medium">中 Medium</span></td><td>Assistant 瀏覽器等待功能的腳本執行風險</td><td><code>&gt;= 2.50.2</code> <code>&gt;= 2.49.7</code> <code>&gt;= 3.4.1</code></td></tr>
+</tbody></table></div>
+<p class="note">「修補版本」欄並列各版本線的門檻，須依自己的版本線分別判讀，不是同時需要滿足。2.49、3.4 沒有同線修補版者需跨線，見上方版本線表。</p>
+</section>
+
+</main>
+</body>
+</html>

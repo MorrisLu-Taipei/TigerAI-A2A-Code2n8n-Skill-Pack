@@ -104,6 +104,7 @@ service and each author's template-sharing terms.
   and error-handling rates) and a small number of cited template IDs.
 - **What is not in this repo**: the template JSON files, the full title index, and
   any author personal data (names, bios, avatars, links).
+- **Quoted for commentary**: the weekly reports in `docs/weekly/` and `cookbook/06-error-retry-pattern*.md` quote template IDs, titles and summary descriptions of public templates for commentary and teaching purposes, and link to the official template pages.
 
 ---
 

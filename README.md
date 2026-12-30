@@ -134,6 +134,7 @@ This Skill Pack is itself a working demo of **Agentic Engineering**:
 - **`spec/sticky-note-three-layer.md`** — Three-layer structure spec that forces reviewable AI output
 - **`research/patterns.md`** — 14 skeletons plus anti-patterns and a decision flow (§2, §3, §5), digested from statistics over 13,947 official public n8n.io templates (digested locally; the repo ships no template files)
 - **Official n8n.io templates (live lookup)** — when finding examples, the AI first asks whether you want it to search n8n.io; it only looks if you agree, only references the approach, names the template ID, and never copies or imports it
+- **Weekly n8n report (unofficial, Traditional Chinese)** — weekly notes on official n8n releases, security advisories and templates for self-hosted teams, static reading only; English index at [`docs/weekly/README.en.md`](docs/weekly/README.en.md).
 
 ### How this Pack relates to n8n's official skills
 
